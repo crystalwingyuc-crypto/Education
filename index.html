@@ -1868,6 +1868,130 @@ html[data-preview] .s01.sky-ready .sky-cloud {animation:none}
 }
 
 </style>
+<style id="deck-modes-style">
+#deck-mode-controls {
+  position: fixed;
+  z-index: 44;
+  top: max(8px, env(safe-area-inset-top));
+  right: max(10px, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 clamp(11px, 2.8vw, 13px)/1.2 system-ui, sans-serif;
+}
+#deck-mode-controls[hidden], #deck-sync[hidden], #sync-start[hidden], #sync-stop[hidden] { display: none; }
+#deck-mode-controls :is(select, button), #present-sync-status {
+  color: #fff6ef;
+  background: #211d25;
+  border: 1px solid #b4a0ac;
+  border-radius: 6px;
+  min-height: 34px;
+  padding: 4px 7px;
+}
+#deck-mode-controls select { cursor: pointer; max-width: 44vw; }
+#present-sync-status {
+  display: grid;
+  align-content: center;
+  border-color: transparent;
+  max-width: 30vw;
+  text-align: center;
+}
+#present-sync-status[data-state="live"] { background: #1f4a38; }
+#present-sync-status[data-state="error"] { background: #602b37; }
+#deck-mode-controls :focus-visible, #deck-host-dialog :focus-visible, #deck-slide-overview :focus-visible {
+  outline: 2px solid #eab287;
+  outline-offset: 2px;
+}
+:is(#deck-host-dialog, #deck-slide-overview) {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 22px;
+  max-width: min(430px, 94vw);
+  max-height: 90dvh;
+  overflow: auto;
+  color: #fff6ef;
+  background: #211d25;
+  border: 1px solid #b4a0ac;
+  border-radius: 10px;
+  font: 500 16px/1.4 system-ui, sans-serif;
+}
+:is(#deck-host-dialog, #deck-slide-overview)::backdrop { background: #100d13a1; }
+:is(#deck-host-dialog, #deck-slide-overview) h2 { margin: 0 0 12px; font: 650 22px/1.2 system-ui, sans-serif; }
+#deck-host-dialog :is(form,label), #deck-overview-list { display: grid; gap: 8px; }
+:is(#deck-host-dialog, #deck-slide-overview) :is(input,button) {
+  color: inherit;
+  font: inherit;
+  background: #302835;
+  border: 1px solid #a88e9f;
+  border-radius: 5px;
+  padding: 7px 9px;
+}
+#deck-host-dialog [role="alert"]:empty { display: none; }
+#deck-host-error { color: #ffbdc2; }
+#deck-overview-list { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 10px; }
+#deck-overview-list button { text-align: left; }
+
+.ko-annotation { display: none; }
+html[data-deck-language="ko"] .deck {
+  --zh-serif: "Noto Serif KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", sans-serif;
+  word-break: keep-all;
+}
+html[data-deck-language="ko"] .deck :is(h1,h2,h3,figcaption,p,small,button) {
+  overflow-wrap: normal;
+}
+html[data-deck-language="ko"] .ko-annotation { display: block; }
+html[data-deck-language="ko"] .s01 .cover-translation {
+  position: absolute;
+  z-index: 5;
+  inset: 665px 64px auto;
+  margin: 0;
+  font: 800 42px/1.08 var(--zh-serif);
+  color: #26222a;
+  text-align: center;
+}
+html[data-deck-language="ko"] .s02 .question h1 { font-size: 80px; letter-spacing: -.045em; }
+html[data-deck-language="ko"] .s04 .pair-title h2 { font-size: 78px; }
+html[data-deck-language="ko"] .s05 .evolution-copy h3 { font-size: 30px; }
+html[data-deck-language="ko"] .s08 #amber-narration-zh { font-size: 31px; }
+html[data-deck-language="ko"] .s09 .density-card .clip-label.final b { font-size: 34px; }
+html[data-deck-language="ko"] .s10 .slide-head .subtitle { left: 276px; }
+html[data-deck-language="ko"] .s10 .storyboard { bottom: 150px; }
+html[data-deck-language="ko"] .s10 .storyboard-translation {
+  position: absolute;
+  left: 110px;
+  right: 110px;
+  bottom: 78px;
+  color: #fff5ed;
+  text-align: center;
+  font: 500 24px/1.35 var(--zh-serif);
+}
+html[data-deck-language="ko"] .s11 .reference-panel figcaption { font-size: 22px; }
+html[data-deck-language="ko"] .s12 .prompt-notes article p { font-size: 22px; }
+html[data-deck-language="ko"] .s14 .film-translation {
+  position: relative;
+  margin: 12px 0 0;
+  text-align: left;
+  color: #fff8e8;
+  font: 800 56px/1.1 var(--zh-serif);
+  text-shadow: 0 2px 12px #1a1417;
+}
+html[data-deck-language="ko"] .s14 .film-title .stage-action { margin-top: 18px; }
+html[data-deck-language="ko"] .s12 .prompt-translation {
+  position: absolute;
+  z-index: 3;
+  left: 910px;
+  right: 85px;
+  bottom: 86px;
+  padding: 8px 13px;
+  background: #1a202be8;
+  color: #fff5ed;
+  text-align: center;
+  font: 600 23px/1.35 var(--zh-serif);
+}
+html[data-deck-language="ko"] .s15 .film-takeaway p { font-size: 52px; }
+html[data-deck-language="ko"] .s17 .gift-copy h2 { font-size: 58px; }
+</style>
 </head>
 <body>
 <main class="deck" data-w="1600" data-h="900"><section class="slide s01" data-title="認真地天馬行空">
@@ -1895,6 +2019,7 @@ html[data-preview] .s01.sky-ready .sky-cloud {animation:none}
     <span class="cover-line"><strong class="cover-initial">A</strong><span>&nbsp;world begins in my head.</span></span>
     <span class="cover-line"><strong class="cover-initial">I</strong><span>’ll show you around.</span></span>
   </p>
+  <p lang="ko" class="ko-annotation cover-translation">진지하게, 마음껏 상상하기</p>
   <p class="credit"><strong>Crystal</strong> <span>·</span> Creative Designer</p>
 <aside class="notes"><p>「我係 Crystal，平時喺公司做 visual、拍片同剪片。今日想帶大家睇吓，有啲平時拍唔到嘅畫面，我點樣用 AI 做出嚟。」</p><details><summary>全場 20 分鐘流程</summary><div style="overflow:auto"><table style="font-size:14px;border-collapse:collapse;width:100%"><tr><th style="padding:7px;border:1px solid #344153;text-align:left">時間</th><th style="padding:7px;border:1px solid #344153;text-align:left">頁碼</th><th style="padding:7px;border:1px solid #344153;text-align:left">內容</th></tr><tr><td style="padding:7px;border:1px solid #344153;text-align:left">0:00–2:00</td><td style="padding:7px;border:1px solid #344153;text-align:left">S01–S03</td><td style="padding:7px;border:1px solid #344153;text-align:left">封面、開場問題、變身片</td></tr><tr><td style="padding:7px;border:1px solid #344153;text-align:left">2:00–5:15</td><td style="padding:7px;border:1px solid #344153;text-align:left">S04–S07</td><td style="padding:7px;border:1px solid #344153;text-align:left">Talk Seoul 的主持、辨識度和內容</td></tr><tr><td style="padding:7px;border:1px solid #344153;text-align:left">5:15–8:30</td><td style="padding:7px;border:1px solid #344153;text-align:left">S08–S09</td><td style="padding:7px;border:1px solid #344153;text-align:left">Amber 投影片動畫、DENSITY 分段播片</td></tr><tr><td style="padding:7px;border:1px solid #344153;text-align:left">8:30–12:30</td><td style="padding:7px;border:1px solid #344153;text-align:left">S10–S13</td><td style="padding:7px;border:1px solid #344153;text-align:left">DENSITY 幕後製作</td></tr><tr><td style="padding:7px;border:1px solid #344153;text-align:left">12:30–15:00</td><td style="padding:7px;border:1px solid #344153;text-align:left">S14–S16</td><td style="padding:7px;border:1px solid #344153;text-align:left">棒球片、Just Do It、Kahoot 入場</td></tr><tr><td style="padding:7px;border:1px solid #344153;text-align:left">15:00–19:00</td><td style="padding:7px;border:1px solid #344153;text-align:left">S16</td><td style="padding:7px;border:1px solid #344153;text-align:left">正式 Kahoot 10 題、公布頭三名</td></tr><tr><td style="padding:7px;border:1px solid #344153;text-align:left">19:00–20:00</td><td style="padding:7px;border:1px solid #344153;text-align:left">S17</td><td style="padding:7px;border:1px solid #344153;text-align:left">聖誕圖片和 prompt</td></tr></table></div></details></aside>
 </section>
@@ -2047,6 +2172,7 @@ html[data-preview] .s01.sky-ready .sky-cloud {animation:none}
   <div class="ink-wall" data-back="lime-plaster" aria-hidden="true"></div>
   <header class="slide-head"><p class="eyebrow"><i></i> DENSITY in the City</p><h2>分鏡</h2><p class="subtitle" lang="en">Storyboard</p></header>
   <figure class="storyboard" data-slot="storyboard"><img alt="DENSITY in the City 六格原版分鏡，由密集樓群、壓力、污染、飲食失衡，到升離城市及雲上結尾"></figure>
+  <p lang="ko" class="ko-annotation storyboard-translation">고밀도 도시 → 보이지 않는 스트레스 → 도시 오염 → 불균형한 식단<br>→ 도시 위로 솟아오름 → 구름 위 결말</p>
 <aside class="notes"><p>「我先做 storyboard，排好每一幕有咩、前後點接。好似由街上去到雲上，我會先諗清楚部機幾時出現、女主角喺邊，同埋觀眾係由咩角度見到佢哋升起。」</p></aside>
 </section>
 
@@ -2089,6 +2215,7 @@ html[data-preview] .s01.sky-ready .sky-cloud {animation:none}
 <section class="slide s12 density" data-title="逐鏡撰寫提示詞" data-prompt-focus="0" data-ink-chapter="city">
   <figure class="img-frame prompt-photo" data-back="ascent" aria-label="女主角站在 DENSITY 儀器頂部"></figure>
   <div class="prompt-light"></div>
+  <p lang="ko" class="ko-annotation prompt-translation">콜라겐 재형성을 촉진해 탄탄한 피부 밀도의 비결을 찾다</p>
   <div class="ink-wall" data-back="lime-plaster" aria-hidden="true"></div>
   <header class="slide-head"><p class="eyebrow"><i></i> DENSITY in the City</p><h2>逐鏡撰寫提示詞</h2><p class="subtitle" lang="en">Writing Prompts Shot by Shot</p></header>
   <div class="prompt-notes">
@@ -2119,6 +2246,7 @@ html[data-preview] .s01.sky-ready .sky-cloud {animation:none}
   <div class="ink-wall" data-back="lime-plaster" aria-hidden="true"></div>
   <div class="film-title">
     <img class="film-title-mark" data-image="baseball-title" alt="界外 / Out of Bounds">
+    <p lang="ko" class="ko-annotation film-translation">파울 라인 밖</p>
     <button class="stage-action" type="button" data-step>播放全片 / Play Film <span>→</span></button>
   </div>
   <figure class="img-frame screen-film contain" data-slot="baseball"><video id="baseball-video" playsinline preload="metadata" aria-label="界外 / Out of Bounds"></video></figure>
@@ -2206,6 +2334,32 @@ html[data-preview] .s01.sky-ready .sky-cloud {animation:none}
   <button type="button" data-command="materials" title="匯入本機素材 / Import Local Media（M）">素材 Media</button>
   <button type="button" data-command="quiz" title="前往 Kahoot / Open Kahoot（K）" hidden>Kahoot</button>
 </div>
+<div id="deck-mode-controls" hidden data-no-swipe>
+  <div id="deck-sync" hidden>
+    <span id="present-sync-status" role="status"></span>
+  </div>
+  <button id="sync-start" type="button" hidden>開始同步</button>
+  <button id="sync-stop" type="button" hidden>結束同步</button>
+  <select id="deck-language" aria-label="簡報語言 / 발표 언어 / Presentation language">
+    <option value="zh">中文＋English</option>
+    <option value="ko">한국어＋English</option>
+  </select>
+</div>
+<dialog id="deck-host-dialog" aria-labelledby="deck-host-title">
+  <h2 id="deck-host-title">講者登入 / Presenter sign-in</h2>
+  <form id="deck-host-form">
+    <label>Email <input id="sync-email" type="email" autocomplete="username" required></label>
+    <label>密碼 / Password <input id="sync-password" type="password" autocomplete="current-password" required></label>
+    <p id="deck-host-error" role="alert"></p>
+    <button id="sync-submit" type="submit">登入並開始 / Sign in and start</button>
+    <button id="sync-cancel" type="button">關閉 / Close</button>
+  </form>
+</dialog>
+<dialog id="deck-slide-overview" aria-labelledby="deck-overview-title">
+  <h2 id="deck-overview-title">投影片總覽 / Slide Overview</h2>
+  <div id="deck-overview-list"></div>
+  <form method="dialog"><button type="submit">關閉 / Close</button></form>
+</dialog>
 <div id="toast" role="status" hidden></div>
 <dialog id="media-dialog" aria-labelledby="materials-title">
   <header><h2 id="materials-title">本機素材 / Local Media</h2><button id="close-materials" type="button">關閉 / Close</button></header>
@@ -2250,6 +2404,573 @@ html[data-preview] .s01.sky-ready .sky-cloud {animation:none}
 </script>
 </div>
 <script id="settings-data" type="application/json">{}</script>
+<script>
+// Original slide strings are the keys. The English portions of mixed strings stay verbatim.
+window.educationKorean = Object.freeze({
+  '認真地天馬行空': '진지하게, 마음껏 상상하기',
+  '開場問題': '시작 질문',
+  '如果能與他人': '다른 사람과',
+  '交換身分一天，': '하루 동안 신분을 바꿀 수 있다면,',
+  '你最想成為誰？': '누가 가장 되고 싶으신가요?',
+  '變身影片': '변신 영상',
+  '變身影片 / Transformation Film': '변신 영상 / Transformation Film',
+  '待匯入影片 / Video not imported': '영상 미등록 / Video not imported',
+  '匯入影片 / Import video': '영상 불러오기 / Import video',
+  '播放影片 / Play video': '영상 재생 / Play video',
+  '認識 So Yeong': 'So Yeong 소개',
+  '認識': '소개',
+  '待匯入直向影片 / Portrait video not imported': '세로 영상 미등록 / Portrait video not imported',
+  '選擇影片 / Select video': '영상 선택 / Select video',
+  'AI 角色 / AI Character': 'AI 캐릭터 / AI Character',
+  'Crystal 原演出': 'Crystal의 원본 연기',
+  '原版演出 / Original Performance': '원본 연기 / Original Performance',
+  '由 HipDict 到 Talk Seoul': 'HipDict에서 Talk Seoul로',
+  '從圖文到影片': '이미지 게시물에서 영상으로',
+  '固定主持': '고정 진행자',
+  '為何選擇 So Yeong？': '왜 So Yeong인가?',
+  '品牌藉此向世界推廣韓國美學。她的名字近似 So Young，親切而有活力。':
+    '브랜드는 이를 통해 한국의 미학을 세계에 알립니다. So Young과 발음이 비슷한 이름은 친근함과 활력을 전합니다.',
+  'HipDict 舊圖文帖': 'HipDict의 이전 이미지 게시물',
+  '昔日圖文 · HipDict': '이전 게시물 · HipDict',
+  '今昔對比 / Then and now': '과거와 현재 비교 / Then and now',
+  '野生三文魚回流季節 / Salmon Spawning Season': '야생 연어의 회귀 시기 / Salmon Spawning Season',
+  '現今影片 · Talk Seoul': '현재 영상 · Talk Seoul',
+  'Talk Seoul 的固定片頭': 'Talk Seoul의 고정 오프닝',
+  'So Yeong 橫向畫面 / So Yeong in a Talk Seoul episode': 'So Yeong 가로 화면 / So Yeong in a Talk Seoul episode',
+  '待加入片頭畫面 / Opening image not added': '오프닝 화면 미등록 / Opening image not added',
+  '播放 / Play': '재생 / Play',
+  '暫停 / Pause': '일시 정지 / Pause',
+  '重播 / Replay': '다시 재생 / Replay',
+  '系列主持人': '시리즈 진행자',
+  '主題曲代表畫面': '주제곡 대표 이미지',
+  '待加入主題曲 / Theme song not added': '주제곡 미등록 / Theme song not added',
+  '主題曲播放控制': '주제곡 재생 제어',
+  '主題曲': '주제곡',
+  'Crystal 填詞，Suno 生成音樂與人聲。': 'Crystal이 작사하고, Suno로 음악과 보컬을 생성했습니다.',
+  'Talk Seoul 標誌動畫': 'Talk Seoul 로고 애니메이션',
+  '待加入標誌動畫 / Logo animation not added': '로고 애니메이션 미등록 / Logo animation not added',
+  '標誌動畫': '로고 애니메이션',
+  '以 After Effects 製作。': 'After Effects로 제작했습니다.',
+  '開場': '도입',
+  '正文': '본편',
+  '一個系列，兩個方向': '하나의 시리즈, 두 가지 방향',
+  '韓國文化與生活 / Korean Culture and Everyday Life': '한국 문화와 일상 / Korean Culture and Everyday Life',
+  '10 月 9 日 · 韓文日': '10월 9일 · 한글날',
+  '氛圍美人': '분위기 미인',
+  '果汁相': '과즙상',
+  '韓國文化與生活': '한국 문화와 일상',
+  '韓文日 · 氛圍美人 · 果汁相': '한글날 · 분위기 미인 · 과즙상',
+  '從文化故事連結品牌 / Connecting Stories to the Brand': '문화 이야기와 브랜드의 연결 / Connecting Stories to the Brand',
+  '野生三文魚': '야생 연어',
+  '今日運動完成': '오늘 운동 완료',
+  '從文化故事連結品牌': '문화 이야기와 브랜드의 연결',
+  'Pepero Day · 野生三文魚 · 今日運動完成': 'Pepero Day · 야생 연어 · 오늘 운동 완료',
+  'Amber 與蘋果': 'Amber와 사과',
+  '城市密度，肌膚密度。': '도시의 밀도, 피부의 밀도.',
+  '一天下午，Amber 坐在樹下。': '어느 오후, Amber는 나무 아래에 앉아 있었습니다.',
+  '一個紅蘋果掉下來，碰到她的頭，再彈到地上。': '빨간 사과 하나가 떨어져 Amber의 머리에 부딪친 뒤 바닥으로 튕겼습니다.',
+  'Amber 看著蘋果，忽然想到：「城市密度，肌膚密度。」': '사과를 바라보던 Amber에게 문득 생각이 떠올랐습니다. “도시의 밀도, 피부의 밀도.”',
+  '她跑去找 Crystal：「城市密度！肌膚密度！」': 'Amber는 Crystal에게 달려가 말했습니다. “도시의 밀도! 피부의 밀도!”',
+  'Crystal 想了一會兒，靈感隨即浮現。': 'Crystal은 잠시 생각에 잠겼다가 곧 영감을 얻었습니다.',
+  '下一頁 / Next': '다음 페이지 / Next',
+  'DENSITY 城市篇': 'DENSITY 도시 편',
+  '城市密度 × 肌膚密度': '도시의 밀도 × 피부의 밀도',
+  '播放第一段影片 / Play the first clip': '첫 번째 영상 재생 / Play the first clip',
+  '已播放片段': '재생을 마친 영상',
+  '帶出重點 / Key Message': '핵심 메시지 / Key Message',
+  '密集城市': '고밀도 도시',
+  '無形壓力': '보이지 않는 스트레스',
+  '城市污染': '도시 오염',
+  '飲食失衡': '불균형한 식단',
+  '遠離密集城市與污染': '혼잡하고 오염된 도시를 벗어나',
+  '城市步伐再急速，肌底密度依然輕鬆掌握。': '도시의 속도가 아무리 빨라도 피부 속 밀도는 여유롭게 관리할 수 있습니다.',
+  '→ 前往分鏡': '→ 스토리보드로 이동',
+  '片段轉場': '영상 전환 중',
+  '分鏡': '스토리보드',
+  'DENSITY in the City 六格原版分鏡，由密集樓群、壓力、污染、飲食失衡，到升離城市及雲上結尾':
+    'DENSITY in the City의 원본 6컷 스토리보드. 빽빽한 빌딩, 스트레스, 오염, 불균형한 식단을 거쳐 도시 위로 올라 구름 위에서 마무리됩니다.',
+  '參考素材': '시각 참고 자료',
+  '參考素材分類': '시각 참고 자료 분류',
+  '人物與儀器': '인물과 기기',
+  '建築': '건축',
+  '環境': '환경',
+  '車輛與道具': '차량과 소품',
+  '女主角的面部及服裝參考 / Lead character’s face and wardrobe': '여주인공의 얼굴과 의상 참고 자료 / Lead character’s face and wardrobe',
+  '女主角人物卡': '여주인공 캐릭터 시트',
+  '女主角皮膚狀況較差時的面部及服裝參考 / Lead character’s face and wardrobe with a worsened skin condition':
+    '피부 상태가 나빠진 여주인공의 얼굴과 의상 참고 자료 / Lead character’s face and wardrobe with a worsened skin condition',
+  '女主角人物卡 - 皮膚差版本': '여주인공 캐릭터 시트 · 피부 상태 악화',
+  'DENSITY 儀器的正面及斜側參考': 'DENSITY 기기의 정면과 사선 측면 참고 자료',
+  'DENSITY 儀器': 'DENSITY 기기',
+  '帶圓弧樓頂的玻璃大樓正面圖': '곡선형 지붕이 있는 유리 빌딩 정면',
+  '圓頂玻璃大樓': '곡선형 지붕의 유리 빌딩',
+  '外牆有斜向支撐的玻璃大樓正面圖': '외벽에 사선 지지대가 있는 유리 빌딩 정면',
+  '斜撐玻璃大樓': '사선 지지대의 유리 빌딩',
+  '方形格狀玻璃幕牆大樓正面圖': '격자형 유리 커튼월 빌딩 정면',
+  '格狀幕牆大樓': '격자형 커튼월 빌딩',
+  '中段有懸挑結構的玻璃大樓正面圖': '중간층에 돌출 구조가 있는 유리 빌딩 정면',
+  '懸挑玻璃大樓': '캔틸레버 유리 빌딩',
+  '陰天下的高樓街道與濕潤地面': '흐린 날의 고층 빌딩 거리와 젖은 노면',
+  '城市街景': '도시 거리',
+  '日光從右下角照入的藍天': '오른쪽 아래에서 햇빛이 비치는 푸른 하늘',
+  '晴天天空': '맑은 하늘',
+  '從雲層上方俯瞰香港高樓及海港': '구름 위에서 내려다본 홍콩의 고층 빌딩과 항구',
+  '香港雲上視角': '구름 위에서 본 홍콩',
+  '紅色雙層巴士的多角度設定圖': '빨간 2층 버스를 여러 각도에서 본 설정화',
+  '雙層巴士': '2층 버스',
+  '貨櫃車的多角度設定圖與細節': '컨테이너 트럭의 여러 각도와 세부 설정화',
+  '貨櫃車': '컨테이너 트럭',
+  '文件塔的各角度及材質細節': '서류 더미의 여러 각도와 재질 세부 묘사',
+  '文件塔': '서류 더미',
+  '金屬餐盤與食物的道具設定圖': '금속 쟁반과 음식의 소품 설정화',
+  '餐盤與食物': '쟁반과 음식',
+  '逐鏡撰寫提示詞': '장면별 프롬프트 작성',
+  '女主角站在 DENSITY 儀器頂部': 'DENSITY 기기 위에 서 있는 여주인공',
+  '運鏡': '카메라',
+  '鏡頭從何處開始？如何移動？': '카메라는 어디에서 시작해 어떻게 이동하나요?',
+  '人物': '인물',
+  '人物有何動作？望向何處？': '인물은 어떻게 움직이며 어디를 바라보나요?',
+  '互動': '상호작용',
+  '人物如何與物件互動？': '인물은 사물과 어떻게 상호작용하나요?',
+  'DENSITY 升起，她失去平衡，托盤與食物墜落。': 'DENSITY가 솟아오르자, 여주인공은 균형을 잃고 쟁반과 음식이 떨어집니다.',
+  '由生成鏡頭到成片': '생성한 장면에서 최종 영상까지',
+  '剪接時間線': '편집 타임라인',
+  '只拉長機身': '기기 본체만 늘림',
+  '機身僅被拉長': '기기 본체만 늘림',
+  '按比例放大': '비율을 유지해 확대',
+  '構思': '기획',
+  '生成': '생성',
+  '修正': '수정',
+  '剪接': '편집',
+  '製作約 3 日': '제작 약 3일',
+  '成片 34 秒': '최종 영상 34초',
+  '界外 / Out of Bounds': '파울 라인 밖 / Out of Bounds',
+  '播放全片 / Play Film': '전체 영상 재생 / Play Film',
+  '繼續播放 / Resume': '이어서 재생 / Resume',
+  '付諸行動': '행동으로 옮기기',
+  '女主角投球 / The pitcher throws': '여주인공의 투구 / The pitcher throws',
+  '球場重置 / The field resets': '경기장이 초기화됨 / The field resets',
+  '未分勝負 → 球場重置': '승부 미결 → 경기장 초기화',
+  '男主角擊球 / The batter hits the ball': '남주인공의 타격 / The batter hits the ball',
+  '棒球打穿穹頂 / The ball breaks through the dome': '야구공이 돔 천장을 뚫음 / The ball breaks through the dome',
+  '揮棒 → 打穿穹頂': '스윙 → 돔 천장을 뚫다',
+  '從女主角身後看向對手 / The pitcher faces her rival': '여주인공의 뒤에서 바라본 상대 선수 / The pitcher faces her rival',
+  '兩位球員並肩站立 / The two players stand side by side': '두 선수가 나란히 서 있음 / The two players stand side by side',
+  '由對立到並肩': '맞서던 두 선수가 나란히',
+  '暫且放下對勝負的顧慮，': '승부에 대한 걱정을 잠시 내려놓고,',
+  '全力打出這一球，': '온 힘을 다해 이 공을 쳐야',
+  '才能看見新的可能。': '비로소 새로운 가능성이 보입니다.',
+  '10 道題目': '문제 10개',
+  '前三名可獲個人化聖誕 AI 影片': '상위 3명에게 맞춤형 크리스마스 AI 영상을 드립니다',
+  'Kahoot 入場二維碼 / Kahoot join QR code': 'Kahoot 참가 QR 코드 / Kahoot join QR code',
+  '入場二維碼待補': '참가 QR 코드 미등록',
+  '遊戲 PIN': '게임 PIN',
+  '待補 / Pending': '미등록 / Pending',
+  '這次，由你當主角。 / This Time, You’re the Main Character.': '이번에는 당신이 주인공입니다. / This Time, You’re the Main Character.',
+  '聖誕生成圖 / AI-generated Christmas image': 'AI로 생성한 크리스마스 이미지 / AI-generated Christmas image',
+  '聖誕作品待補': '크리스마스 작품 미등록',
+  '這次，': '이번에는,',
+  '由你當主角。': '당신이 주인공입니다.',
+  '聖誕提示詞二維碼 / Christmas prompt QR code': '크리스마스 프롬프트 QR 코드 / Christmas prompt QR code',
+  '提示詞二維碼待補': '프롬프트 QR 코드 미등록',
+  '使用自己的照片': '본인의 사진을 사용하세요',
+  '掃碼取得提示詞': 'QR 코드를 스캔해 프롬프트 확인',
+  '圖片工具待補 / Image tool pending': '이미지 도구 미등록 / Image tool pending',
+  '簡報控制 / Presentation controls': '발표 조작 / Presentation controls',
+  '上一頁 / Previous': '이전 페이지 / Previous',
+  '上一頁 / Previous（←）': '이전 페이지 / Previous（←）',
+  '下一頁 / Next（→）': '다음 페이지 / Next（→）',
+  '播放或下一步 / Play or next step（Space／Enter）': '재생 또는 다음 단계 / Play or next step（Space／Enter）',
+  '播放／下一步 · Play / Step': '재생 또는 다음 단계 · Play / Step',
+  '重播本頁 / Replay Slide（R）': '현재 슬라이드 다시 재생 / Replay Slide（R）',
+  '重播 Replay': '다시 재생 Replay',
+  '全螢幕 / Full Screen（F）': '전체 화면 / Full Screen（F）',
+  '全螢幕 Full Screen': '전체 화면 Full Screen',
+  '講者視窗 / Presenter View（S）': '발표자 보기 / Presenter View（S）',
+  '講者 Presenter': '발표자 Presenter',
+  '匯入本機素材 / Import Local Media（M）': '로컬 자료 불러오기 / Import Local Media（M）',
+  '素材 Media': '미디어 Media',
+  '前往 Kahoot / Open Kahoot（K）': 'Kahoot 열기 / Open Kahoot（K）',
+  '複製提示詞 / Copy Prompt': '프롬프트 복사 / Copy Prompt'
+});
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const root = document.documentElement;
+  const params = new URLSearchParams(location.search);
+  const host = params.get('present') === '1' && !params.has('preview') && window.top === window;
+  const isPreview = params.has('preview') || window.top !== window;
+  const localKey = 'education-meeting.language';
+  const dictionary = window.educationKorean;
+  const attributes = ['alt', 'aria-label', 'title', 'data-title'];
+  const textOriginals = new WeakMap();
+  const attributeOriginals = new WeakMap();
+  const ignored = 'aside, .notes, .speaker-notes, script, style, [lang="en"], .ko-annotation';
+  const deck = document.querySelector('.deck');
+  let language = 'zh';
+  let observer;
+  let refresh;
+
+  function korean(text) {
+    const word = text.trim();
+    const clip = /^第 (\d+ \/ \d+) 段(?: · (已停格|已暫停))?$/.exec(word);
+    let translation = Object.hasOwn(dictionary, word) ? dictionary[word] : null;
+    if (clip) {
+      const status = {已停格:' · 마지막 프레임', 已暫停:' · 일시 정지'}[clip[2]] || '';
+      translation = '영상 ' + clip[1] + status;
+    }
+    return translation ? text.replace(word, translation) : text;
+  }
+
+  function originalValue(value, state, next) {
+    return state && value === state.translation ? (next === 'ko' ? value : state.original) :
+      (next === 'ko' ? korean(value) : value);
+  }
+
+  function updateText(node) {
+    if (node.parentElement?.closest(ignored)) return;
+    const value = node.data;
+    const prior = textOriginals.get(node);
+    const after = originalValue(value, prior, language);
+    if (value !== after) {
+      if (language === 'ko') textOriginals.set(node, {original:value, translation:after});
+      node.data = after;
+    }
+    if (language === 'zh' || (value === after && value !== prior?.translation)) textOriginals.delete(node);
+  }
+
+  function updateAttributes(element) {
+    if (element.closest(ignored)) return;
+    const previous = attributeOriginals.get(element) || new Map();
+    for (const name of attributes) {
+      if (!element.hasAttribute(name)) { previous.delete(name); continue; }
+      const value = element.getAttribute(name);
+      const remembered = previous.get(name);
+      const after = originalValue(value, remembered, language);
+      if (value !== after) {
+        if (language === 'ko') previous.set(name, {original:value, translation:after});
+        element.setAttribute(name, after);
+      }
+      if (language === 'zh' || (value === after && value !== remembered?.translation)) previous.delete(name);
+    }
+    if (previous.size) attributeOriginals.set(element, previous);
+    else attributeOriginals.delete(element);
+  }
+
+  function visit(node) {
+    if (node.nodeType === Node.TEXT_NODE) return updateText(node);
+    if (!(node instanceof Element) || node.closest(ignored)) return;
+    updateAttributes(node);
+    const walker = document.createTreeWalker(node, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+      acceptNode(child) {
+        return child instanceof Element && child.matches(ignored) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    for (let child = walker.nextNode(); child; child = walker.nextNode()) {
+      if (child.nodeType === Node.TEXT_NODE) updateText(child);
+      else updateAttributes(child);
+    }
+  }
+
+  function setLanguage(next, save = true) {
+    if (next !== 'ko' && next !== 'zh') return;
+    language = next;
+    root.lang = next === 'ko' ? 'ko' : 'zh-Hant-HK';
+    if (next === 'ko') root.dataset.deckLanguage = next;
+    else delete root.dataset.deckLanguage;
+    const select = document.querySelector('#deck-language');
+    if (select) select.value = next;
+    if (save) {
+      try { localStorage.setItem(localKey, next); } catch {}
+    }
+    for (const target of [deck, document.querySelector('#controls'), document.querySelector('#toast')]) {
+      if (target) visit(target);
+    }
+    observer?.takeRecords();
+    document.dispatchEvent(new CustomEvent('education:language', {detail:next}));
+    refresh?.();
+  }
+
+  function attach(refreshPresenter) {
+    refresh = refreshPresenter;
+    if (isPreview) return;
+    const controls = document.querySelector('#deck-mode-controls');
+    const select = document.querySelector('#deck-language');
+    controls.hidden = false;
+    select.addEventListener('change', () => setLanguage(select.value));
+    try { language = localStorage.getItem(localKey) === 'ko' ? 'ko' : 'zh'; } catch {}
+    setLanguage(language, false);
+    observer = new MutationObserver(records => {
+      if (language !== 'ko') return;
+      for (const record of records) {
+        if (record.type === 'characterData') updateText(record.target);
+        else if (record.type === 'attributes') updateAttributes(record.target);
+        else for (const node of record.addedNodes) visit(node);
+      }
+      observer.takeRecords();
+    });
+    const options = {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:attributes};
+    for (const target of [deck, document.querySelector('#controls'), document.querySelector('#toast')]) observer.observe(target, options);
+  }
+
+  window.educationModes = {attach, host, isPreview, translate:korean};
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const config = {
+    apiKey: 'AIzaSyB4gvsTCXpF17DHuFmgpqvQWFaNd9phicU',
+    authDomain: 'education-meeting-dcba7.firebaseapp.com',
+    databaseURL: 'https://education-meeting-dcba7-default-rtdb.asia-southeast1.firebasedatabase.app',
+    projectId: 'education-meeting-dcba7',
+    appId: '1:129726407772:web:7a9fa726eb042633ac7299'
+  };
+  const presenterUid = 'CuQVHSfMNaSR9UZQHJvUUNkbDd22';
+  const databasePath = 'presentations/education-meeting-2026-12-01/page';
+  const sdkBase = 'https://www.gstatic.com/firebasejs/13.4.0/';
+  const $ = id => document.getElementById(id);
+
+  async function connect() {
+    const [appSdk, db] = await Promise.all([
+      import(sdkBase + 'firebase-app.js'), import(sdkBase + 'firebase-database.js')
+    ]);
+    const app = appSdk.initializeApp(config, 'education-meeting');
+    const database = db.getDatabase(app);
+    const page = db.ref(database, databasePath);
+    let auth, authSdk;
+    return {
+      listenPage: (next, error) => db.onValue(page, snapshot => next(snapshot.val()), error),
+      listenConnection: next => db.onValue(db.ref(database, '.info/connected'), snapshot => next(snapshot.val() === true)),
+      async signIn(email, password) {
+        if (!authSdk) {
+          authSdk = await import(sdkBase + 'firebase-auth.js');
+          auth = authSdk.initializeAuth(app, {persistence:authSdk.inMemoryPersistence});
+        }
+        const credential = await authSdk.signInWithEmailAndPassword(auth, email, password);
+        if (credential.user.uid !== presenterUid) {
+          await authSdk.signOut(auth);
+          throw new Error('wrong-presenter');
+        }
+      },
+      signOut: () => auth ? authSdk.signOut(auth) : Promise.resolve(),
+      setPage: number => db.set(page, number),
+      clearPage: () => db.remove(page)
+    };
+  }
+
+  function attach({currentPage, moveToPage, total}) {
+    const mode = window.educationModes;
+    if (mode.isPreview) return {};
+    const host = mode.host;
+    const status = $('present-sync-status');
+    const start = $('sync-start');
+    const stop = $('sync-stop');
+    const dialog = $('deck-host-dialog');
+    const form = $('deck-host-form');
+    const feedback = $('deck-host-error');
+    const submit = $('sync-submit');
+    let state = 'free';
+    let detail = '';
+    let client;
+    let connected = false;
+    let received = false;
+    let remotePage = null;
+    let follows = false;
+    let phase = 'idle';
+    let desired = null;
+    let lastWrite = null;
+    let needsWrite = false;
+    let writing = false;
+    let unavailable = false;
+    const labels = {
+      free:['自由瀏覽','자유 탐색','Free browsing'],
+      following:['跟隨講者','발표자 화면 따라가기','Following presenter'],
+      live:['同步中','동기화 중','Syncing'],
+      connecting:['連線中','연결 중','Connecting'],
+      stopping:['結束同步中','동기화 종료 중','Ending sync'],
+      error:['同步連線失敗','동기화 연결 실패','Sync connection failed']
+    };
+
+    function display() {
+      const ko = document.documentElement.lang === 'ko';
+      const label = labels[state];
+      status.textContent = label[ko ? 1 : 0];
+      status.title = detail || label[2];
+      status.setAttribute('aria-label', status.textContent + ' / ' + status.title);
+      status.dataset.state = state === 'following' ? 'live' : state;
+      start.textContent = ko ? '동기화 시작' : '開始同步';
+      stop.textContent = ko ? '동기화 종료' : '結束同步';
+      start.hidden = !host || phase !== 'idle';
+      stop.hidden = !host || !['live','stopping'].includes(phase);
+      stop.disabled = phase === 'stopping';
+      $('deck-sync').hidden = false;
+    }
+
+    function show(next, message = '') {
+      state = next;
+      detail = message;
+      display();
+    }
+
+    document.addEventListener('education:language', display);
+    display();
+
+    function valid(value) { return Number.isInteger(value) && value >= 1 && value <= total; }
+
+    function applyRemote() {
+      follows = !unavailable && connected && received && valid(remotePage);
+      if (follows) {
+        show('following');
+        if (currentPage() !== remotePage) moveToPage(remotePage);
+      } else if (connected && received) show('free');
+    }
+
+    async function sendPage() {
+      if (phase !== 'live' || !connected || writing || !needsWrite) return;
+      if (desired === lastWrite) { needsWrite = false; return; }
+      writing = true;
+      const page = desired;
+      needsWrite = false;
+      try {
+        await client.setPage(page);
+        lastWrite = page;
+        if (phase === 'live' && connected) show('live');
+      } catch {
+        if (phase === 'live') {
+          lastWrite = null;
+          show('error','頁碼未寫入 / Page could not be saved');
+        }
+      } finally {
+        writing = false;
+        if (phase === 'live' && desired !== page && needsWrite) void sendPage();
+      }
+    }
+
+    const enabled = Boolean(config?.apiKey && config?.databaseURL && presenterUid);
+    const explain = 'Firebase 尚未設定。可自由瀏覽及切換語言。 / Firebase is not configured.';
+    if (!enabled) show('free',explain);
+    else show('connecting');
+
+    function linkFailed() {
+      unavailable = true;
+      follows = false;
+      show('error');
+    }
+
+    if (enabled) {
+      const watchdog = setTimeout(() => {
+        if (!connected || (!host && !received)) linkFailed();
+      }, 9000);
+      connect().then(service => {
+        client = service;
+        if (!host) client.listenPage(value => {
+          unavailable = false;
+          received = true;
+          remotePage = valid(value) ? value : null;
+          if (connected) clearTimeout(watchdog);
+          applyRemote();
+        }, linkFailed);
+        client.listenConnection(isConnected => {
+          const wasConnected = connected;
+          connected = isConnected;
+          if (connected) {
+            unavailable = false;
+            if (host || received) clearTimeout(watchdog);
+            if (host && phase === 'live') {
+              lastWrite = null;
+              desired = currentPage();
+              needsWrite = true;
+              void sendPage();
+            } else if (host && phase === 'idle') show('free');
+            else if (!host) applyRemote();
+          } else if (wasConnected) {
+            follows = false;
+            show('error');
+          }
+        });
+      }).catch(() => { clearTimeout(watchdog); linkFailed(); });
+    }
+
+    if (host) {
+      start.addEventListener('click', () => {
+        feedback.textContent = !enabled ? explain :
+          connected ? '' : '暫時無法連接 Firebase。 / Firebase is currently unavailable.';
+        submit.disabled = !enabled || !connected;
+        dialog.showModal();
+      });
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (phase !== 'idle' || !client || !connected) return;
+        phase = 'starting';
+        const email = $('sync-email').value;
+        const password = $('sync-password').value;
+        $('sync-password').value = '';
+        feedback.textContent = '';
+        submit.disabled = true;
+        show('connecting');
+        try {
+          await client.signIn(email, password);
+          if (!connected) throw new Error('offline');
+          const firstPage = currentPage();
+          await client.setPage(firstPage);
+          lastWrite = firstPage;
+          phase = 'live';
+          dialog.close();
+          show(connected ? 'live' : 'error');
+          desired = currentPage();
+          needsWrite = desired !== firstPage;
+          void sendPage();
+        } catch {
+          await client.signOut().catch(() => {});
+          phase = 'idle';
+          feedback.textContent = '登入或寫入頁碼失敗。請核對帳戶、連線及資料庫規則。 / Sign-in or page write failed.';
+          show('error');
+        } finally {
+          submit.disabled = !connected;
+        }
+      });
+
+      stop.addEventListener('click', async () => {
+        if (phase !== 'live') return;
+        phase = 'stopping';
+        needsWrite = false;
+        show(connected ? 'stopping' : 'error','重新連線後將結束同步 / Sync will end when reconnected');
+        try {
+          await client.clearPage();
+        } catch {
+          phase = 'live';
+          show('error','未能清除現場頁碼，可重試 / Could not clear live page. Please retry.');
+          return;
+        }
+        phase = 'idle';
+        desired = lastWrite = null;
+        try {
+          await client.signOut();
+          show(connected ? 'free' : 'error');
+        } catch {
+          show('error','已清除頁碼，登出未完成 / Live page cleared. Sign-out failed.');
+        }
+      });
+    }
+
+    return {
+      follows: () => follows,
+      pageChanged(number) {
+        if (!host || phase !== 'live') return;
+        desired = number;
+        needsWrite = true;
+        void sendPage();
+      }
+    };
+  }
+
+  window.educationSync = {attach};
+})();
+</script>
 <script>
 (() => {
   'use strict';
@@ -3224,7 +3945,7 @@ html[data-preview] .s01.sky-ready .sky-cloud {animation:none}
       const frame = $('[data-slot="change"]',clone);
       const image = document.createElement('img');
       image.src = assetURL('change-poster');
-      image.alt = '變身影片';
+      image.alt = document.documentElement.lang === 'ko' ? '변신 영상' : '變身影片';
       frame.prepend(image);
     }
     // A static image keeps the silent logo visible in the presenter preview.
@@ -3234,7 +3955,9 @@ html[data-preview] .s01.sky-ready .sky-cloud {animation:none}
     $$('aside,button:not([data-gallery-step]),audio,video',clone).forEach(el => el.remove());
     if (index === 8) $('#density-decks',clone).replaceChildren();
     if (index === 13) $('.screen-film',clone)?.remove();
-    return '<!doctype html><html lang="zh-Hant-HK" data-preview="1">'+document.head.outerHTML+
+    const ko = document.documentElement.lang === 'ko';
+    return '<!doctype html><html lang="' + (ko ? 'ko" data-deck-language="ko' : 'zh-Hant-HK') +
+      '" data-preview="1">' + document.head.outerHTML +
       '<body><main class="deck" style="--deck-w:1600px;--deck-h:900px">'+clone.outerHTML+'</main></body></html>';
   }
 
@@ -3533,6 +4256,8 @@ html[data-preview] .s01.sky-ready .sky-cloud {animation:none}
 
     let idx = 0;
     const total = slides.length;
+    let presentationSync = {};
+    const isHost = window.educationModes.host;
 
     /* ===== BroadcastChannel for presenter sync ===== */
     const CHANNEL_NAME = 'html-ppt-presenter-' + location.pathname;
@@ -3554,6 +4279,10 @@ html[data-preview] .s01.sky-ready .sky-cloud {animation:none}
 
     /* ===== navigation ===== */
     function go(n, fromRemote, replay = false){
+      if (presentationSync.follows?.() && fromRemote !== 'firebase' && !replay) {
+        history.replaceState(null, '', '#/' + (idx + 1));
+        return;
+      }
       n = Math.max(0, Math.min(total-1, n));
       const previous = slides.findIndex(slide => slide.classList.contains('is-active'));
       if (previous === n && !replay) return;
@@ -3600,6 +4329,7 @@ html[data-preview] .s01.sky-ready .sky-cloud {animation:none}
 
       window.keynote.afterGo(n, replay);
 
+      if (fromRemote !== 'firebase' && previous !== n) presentationSync.pageChanged?.(n + 1);
       refreshPresenter();
 
       // Broadcast to other window (audience ↔ presenter)
@@ -3613,7 +4343,7 @@ html[data-preview] .s01.sky-ready .sky-cloud {animation:none}
       bc.onmessage = function(e) {
         if (!e.data) return;
         if (e.data.type === 'go' && typeof e.data.idx === 'number') {
-          go(e.data.idx, true);
+          if (!isHost) go(e.data.idx, true);
         } else if (e.data.type === 'theme' && e.data.name) {
           /* Sync theme across windows */
           const i = themes.indexOf(e.data.name);
@@ -3635,6 +4365,10 @@ html[data-preview] .s01.sky-ready .sky-cloud {animation:none}
     let presenterWin = null;
 
     function openPresenterWindow() {
+      if (!isHost) {
+        window.keynote.notify('請透過講者網址開啟講者視窗。 / Open Presenter View from the presenter URL.');
+        return;
+      }
       if (presenterWin && !presenterWin.closed) {
         presenterWin.focus();
         return;
@@ -4315,6 +5049,20 @@ html[data-preview] .s01.sky-ready .sky-cloud {animation:none}
       }
     }
 
+    function openOverview() {
+      const dialog = document.getElementById('deck-slide-overview');
+      const list = document.getElementById('deck-overview-list');
+      list.replaceChildren(...slides.map((slide, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = (index + 1) + ' · ' + slide.dataset.title;
+        if (index === idx) button.setAttribute('aria-current', 'page');
+        button.addEventListener('click', () => { dialog.close(); go(index); });
+        return button;
+      }));
+      dialog.showModal();
+    }
+
     const deckControls = {go, fullscreen, openPresenterWindow, refreshPresenter};
     window.keynote.setControls(deckControls);
     document.addEventListener('keydown', function (e) {
@@ -4328,6 +5076,7 @@ html[data-preview] .s01.sky-ready .sky-cloud {animation:none}
         case 'End': go(total-1); break;
         case 'f': case 'F': fullscreen(); break;
         case 's': case 'S': openPresenterWindow(); break;
+        case 'o': case 'O': openOverview(); break;
         case ' ': case 'Enter': window.keynote.action(); e.preventDefault(); break;
         case 'r': case 'R': go(idx, false, true); break;
         case 'm': case 'M': window.keynote.materials(); break;
@@ -4402,6 +5151,17 @@ html[data-preview] .s01.sky-ready .sky-cloud {animation:none}
     window.addEventListener('hashchange', fromHash);
     fromHash();
     go(idx);
+    window.educationModes.attach(refreshPresenter);
+    document.getElementById('sync-cancel').addEventListener('click', () => {
+      const dialog = document.getElementById('deck-host-dialog');
+      document.getElementById('sync-password').value = '';
+      dialog.close();
+    });
+    presentationSync = window.educationSync.attach({
+      total,
+      currentPage: () => idx + 1,
+      moveToPage: page => go(page - 1, 'firebase')
+    });
   });
 })();
 
