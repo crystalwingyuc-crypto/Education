@@ -1347,6 +1347,19 @@ html[data-preview] .s01.sky-ready .sky-cloud {animation:none}
   transition:opacity .55s ease-out,transform .7s var(--snap);
 }
 .s08[data-amber="2"] .amber-idea {opacity:1;transform:none}
+.s08 .gravity-scroll {
+  position:absolute;top:calc(100% + 10px);left:0;width:500px;padding:17px 25px;
+  background:repeating-linear-gradient(162deg,#8f68430e 0 1px,transparent 1px 5px),
+    linear-gradient(90deg,#c7a277,#fff2d7 7%,#f5e6c6 93%,#c7a277);
+  color:#482b25;border-block:3px double #ac784e;border-radius:7px;
+  box-shadow:0 10px 18px #382a3042;transform-origin:top;
+  animation:gravity-unroll .72s var(--snap) both;
+}
+.s08 .gravity-scroll p {margin:0;font:700 25px/1.24 var(--zh-serif)}
+.s08 .gravity-scroll p + p {margin-top:11px}
+.s08 .gravity-scroll small {display:block;margin-top:3px;font:italic 19px/1.2 var(--font-serif)}
+@keyframes gravity-unroll {from {clip-path:inset(0 0 100%);transform:scaleY(.15)} to {clip-path:inset(0);transform:none}}
+@media (prefers-reduced-motion:reduce) {.s08 .gravity-scroll {animation:none}}
 .s08 .amber-idea i {padding-right:9px;color:#995724}
 .s09 .clip-label.final b {font:700 44px/1.1 var(--zh-serif);letter-spacing:-.024em}
 .s09 .density-card .clip-label.final small {font-size:32px;text-wrap:balance}
@@ -2748,8 +2761,12 @@ html[data-ios-fresco] .s01 .cover-logo img {filter:none}
 <aside class="notes"><p>「有啲集數純粹分享文化，例如韓文日講韓文嘅由來。有啲就由文化故事接到產品，例如 Pepero Day，最後連到 ONDA Pro。」</p><p><strong>接 S08</strong>「So Yeong 一出場就可以開口講故事。咁如果今次個主角係部唔識講嘢嘅儀器呢？呢件事，要由 Amber 同一個蘋果講起。」</p></aside>
 </section>
 
-<section class="slide s08" data-title="Amber 與蘋果" data-amber="0" data-ink-chapter="storybook">
-  <header class="slide-head"><p class="eyebrow"><i></i> DENSITY in the City</p><h2>Amber 與蘋果</h2><p class="subtitle" lang="en">Amber and the Apple</p></header>
+<section class="slide s08" data-title="萬有想像力" data-amber="0" data-ink-chapter="storybook">
+  <header class="slide-head"><p class="eyebrow"><i></i> DENSITY in the City</p><h2>萬有想像力</h2><p class="subtitle" lang="en">The Gravity of Imagination</p>
+    <div class="gravity-scroll" hidden>
+      <p>萬有引力，讓蘋果落地。<small lang="en">Gravity brings the apple down to earth.</small></p>
+      <p>萬有想像力，讓天馬起飛。<small lang="en">Imagination lifts Pegasus into the sky.</small></p>
+    </div></header>
   <div class="amber-scene">
     <div class="grove-camera">
     <div class="grove" data-back="engraved-grove" aria-hidden="true"></div>
@@ -2936,7 +2953,7 @@ html[data-ios-fresco] .s01 .cover-logo img {filter:none}
     </div>
     <div id="quiz-interface"><div class="quiz-stage"><h2 class="quiz-title"><span class="quiz-pair">天馬問答賽 <small lang="en">Pegasus Quiz</small></span></h2></div></div>
   </div>
-  <aside class="notes"><p>「依家輪到你哋。有啲答案係我講過嘅，有啲就喺片入面。頭三名，我會幫你哋各自整一條以你做主角嘅聖誕 AI 影片。」</p><p>［開放入場，等玩家用花名加入。10 題，每題 15 秒。每題揭曉後顯示現時排名。］</p><p><strong>接 S17</strong>「恭喜頭三位，你哋嘅片之後由我整。仲有最後一樣，人人都有份。」</p></aside>
+  <aside class="notes"><p>「依家輪到你哋。有啲答案係我講過嘅，有啲就喺片入面。頭三名，我會幫你哋各自整一條以你做主角嘅聖誕 AI 影片。」</p><p>［開放入場，等玩家用花名加入。10 題，每題 12 秒。每題揭曉後顯示現時排名。］</p><p><strong>接 S17</strong>「恭喜頭三位，你哋嘅片之後由我整。仲有最後一樣，人人都有份。」</p></aside>
 </section>
 
 <section class="slide s17 gift-slide" data-title="這次，由你當主角。 / This Time, You’re the Main Character." data-ink-chapter="gift">
@@ -3444,7 +3461,7 @@ window.educationQuizQuestions = [
   'use strict';
 
   const intro = 1000;
-  const duration = 15000;
+  const duration = 12000;
   const last = window.educationQuizQuestions.length;
   const letters = 'ABCD';
 
@@ -3549,7 +3566,7 @@ window.educationQuizQuestions = [
   const labels = {
     quiz:['天馬問答賽','Pegasus Quiz','페가수스 퀴즈'],
     lobby:['會飛的馬也要報名。你叫甚麼？','Even a flying horse needs a name. What’s yours?','하늘을 나는 말도 이름이 필요해요. 무엇이라고 부를까요?'],
-    latch:['10 題，每題 15 秒。入場後揭曉你的天馬。','10 questions, 15 seconds each. Join to meet your Pegasus.','10문제, 문제당 15초. 참가하면 나의 페가수스가 공개됩니다.'],
+    latch:['10 題，每題 12 秒。入場後揭曉你的天馬。','10 questions, 12 seconds each. Join to meet your Pegasus.','10문제, 문제당 12초. 참가하면 나의 페가수스가 공개됩니다.'],
     name:['你的花名','Your nickname','내 별명'],
     join:['加入遊戲','Join the game','게임 참가'],
     start:['開始遊戲','Start game','게임 시작'],
@@ -4140,10 +4157,11 @@ window.educationQuizQuestions = [
     try {
       const submissions=await client.readAnswers(expected.id,q);
       const result=E.roundResult(q,submissions,key[q],E.opensAt(expected));
-      await move(expected,saved=>({
-        ...saved,phase:saved.ending?'final':'reveal',
-        rounds:{...saved.rounds,[q]:result}
-      }));
+      await move(expected,saved=>{
+        const next={...saved,phase:saved.ending?'final':'reveal',rounds:{...saved.rounds,[q]:result}};
+        delete next.allAnswered;
+        return next;
+      });
     } catch (error) {
       settledRound=null;
       if (state?.id===expected.id && state.question===q && state.phase==='locked') throw error;
@@ -4160,6 +4178,15 @@ window.educationQuizQuestions = [
       if (state?.phase==='locked') await publishLocked();
     },'setupReady');
   }
+  function allPlayersAnswered(submissions=answers) {
+    const roster=Object.keys(players);
+    return roster.length>0 && roster.every(uid=>Object.hasOwn(submissions || {},uid));
+  }
+
+  function canReveal() {
+    return now()>=E.opensAt(state)+E.duration || allPlayersAnswered();
+  }
+
   function actions() {
     const panel=el('footer','quiz-actions');
     if (!state || !isHost()) return panel;
@@ -4175,8 +4202,10 @@ window.educationQuizQuestions = [
     }
     if (state.phase==='lobby') add('start',()=>void perform(()=>move(expected,s=>withQuestion(s,1))),false,!key||!Object.keys(players).length);
     if (state.phase==='question') add('reveal',()=>void perform(async ()=>{
-      await move(expected,s=>changePhase(s,'locked'));
-    }),false,now()<E.opensAt(state)+E.duration);
+      const early=now()<E.opensAt(expected)+E.duration;
+      if (early && !allPlayersAnswered(await client.readAnswers(expected.id,expected.question))) return;
+      await move(expected,s=>early ? {...s,phase:'locked',allAnswered:true} : changePhase(s,'locked'));
+    }),false,!canReveal());
     if (state.phase==='locked'&&key) add('reveal',()=>void perform(publishLocked),false,settledRound===state.id+'/'+state.question);
     if (state.phase==='reveal') add('standings',()=>void perform(()=>move(expected,s=>changePhase(s,'rank'))));
     if (state.phase==='rank'&&state.question<E.last) add('next',()=>void perform(()=>move(expected,s=>withQuestion(s,s.question+1))));
@@ -4358,7 +4387,7 @@ window.educationQuizQuestions = [
       updateClock();
       if (state?.phase==='question' && isHost()) {
         const control=view.querySelector('.quiz-actions .quiz-button');
-        if(control)control.disabled=!connected||inProgress||now()<E.opensAt(state)+E.duration;
+        if(control)control.disabled=!connected||inProgress||!canReveal();
       }
     },125);
   });
@@ -4440,7 +4469,9 @@ window.educationKorean = Object.freeze({
   '今日運動完成': '오늘 운동 완료',
   '從文化故事連結品牌': '문화 이야기와 브랜드의 연결',
   'Pepero Day · 野生三文魚 · 今日運動完成': 'Pepero Day · 야생 연어 · 오늘 운동 완료',
-  'Amber 與蘋果': 'Amber와 사과',
+  '萬有想像力': '만유상상력',
+  '萬有引力，讓蘋果落地。': '만유인력은 사과를 땅으로 끌어당깁니다.',
+  '萬有想像力，讓天馬起飛。': '만유상상력은 페가수스를 하늘로 띄웁니다.',
   '城市密度，肌膚密度。': '도시의 밀도, 피부의 밀도.',
   '一天下午，Amber 坐在樹下。': '어느 오후, Amber는 나무 아래에 앉아 있었습니다.',
   '一個紅蘋果掉下來，碰到她的頭，再彈到地上。': '빨간 사과 하나가 떨어져 Amber의 머리에 부딪친 뒤 바닥으로 튕겼습니다.',
@@ -4792,8 +4823,8 @@ window.educationKorean = Object.freeze({
     "en": "Whenever the game ends without a winner, it resets.\n\nThe male lead says, “If I win, you lose.”\n\nThe female lead replies, “Then stop playing to win.”\n\nJust before the final hit, she tells him, “Just Do It.” He swings, sending the ball straight through the stadium dome. In the end, the two players who started out as rivals stand side by side.\n\nI used AI to turn the idea of breaking boundaries into something you can actually see. That’s how I interpret “Just Do It.” Set aside the worry about winning or losing, give that swing everything you’ve got, and see what becomes possible."
   },
   "16": {
-    "ko": "이제 퀴즈를 진행하겠습니다. 총 10문제이며, 정답은 모두 방금 보신 발표 내용에 나와 있습니다. 문제마다 15초 안에 답해 주시면 됩니다.\n\n상위 세 분께는 각자 주인공으로 등장하는 AI 영상을 한 편씩 제작해 드리겠습니다.",
-    "en": "Now it’s time for a quiz. There are 10 questions, and all the answers are in the presentation you’ve just seen. You’ll have 15 seconds to answer each question.\n\nI’ll make an AI video for each of the top three winners, with each winner starring in their own video."
+    "ko": "이제 퀴즈를 진행하겠습니다. 총 10문제이며, 정답은 모두 방금 보신 발표 내용에 나와 있습니다. 문제마다 12초 안에 답해 주시면 됩니다.\n\n상위 세 분께는 각자 주인공으로 등장하는 AI 영상을 한 편씩 제작해 드리겠습니다.",
+    "en": "Now it’s time for a quiz. There are 10 questions, and all the answers are in the presentation you’ve just seen. You’ll have 12 seconds to answer each question.\n\nI’ll make an AI video for each of the top three winners, with each winner starring in their own video."
   },
   "17": {
     "ko": "처음에는 제가 변신했는데요. 이제는 여러분이 주인공이 될 차례입니다.\n\n지금 화면에 보이는 사진은 제가 이 프롬프트로 만든 이미지입니다. QR 코드를 스캔해 Gemini 웹사이트에 접속한 뒤, 본인 사진을 올리고 이 프롬프트를 붙여 넣으면 여러분만의 크리스마스 사진을 만들 수 있습니다.\n\n감사합니다.",
@@ -5817,6 +5848,8 @@ window.educationKorean = Object.freeze({
     amberSequence = sequence;
     slide.removeAttribute('data-amber-ready');
     amberNext.hidden = !cinemaHost;
+    const scroll = $('.gravity-scroll',slide);
+    scroll.hidden = true;
     const narrationZh = $('#amber-narration-zh',slide);
     const narrationEn = $('#amber-narration',slide);
     const narrate = step => {
@@ -5832,13 +5865,15 @@ window.educationKorean = Object.freeze({
     narrate(1);
     if (!await waitForMotion(2800,sequence.signal)) return;
     narrate(2);
-    if (navigator.userActivation?.hasBeenActive) ding();
     if (!await waitForMotion(3300,sequence.signal)) return;
     slide.classList.remove('is-close');
     narrate(3);
     if (!await waitForMotion(3400,sequence.signal)) return;
     narrate(4);
-    if (!await waitForMotion(3300,sequence.signal)) return;
+    if (navigator.userActivation?.hasBeenActive) ding();
+    if (!await waitForMotion(850,sequence.signal)) return;
+    scroll.hidden = false;
+    if (!await waitForMotion(2450,sequence.signal)) return;
     slide.setAttribute('data-amber-ready','');
     amberNext.hidden = false;
     runtime.refreshPresenter();
